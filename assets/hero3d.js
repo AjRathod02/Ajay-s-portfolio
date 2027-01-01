@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from './three.module.js';
 const host = document.getElementById('globe');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = innerWidth < 760;
