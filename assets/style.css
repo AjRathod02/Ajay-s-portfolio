@@ -108,3 +108,5 @@ em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
 .socials a{padding:.7rem 1.2rem;border:1px solid var(--line);border-radius:999px;color:var(--mut)}.socials a:hover{color:var(--ink);border-color:var(--ink)}
 footer{margin-top:6rem;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.skill-detail{transform:none}}
+.accent { color: var(--a); }
+.muted  { color: var(--mut); }

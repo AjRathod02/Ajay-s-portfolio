@@ -14,7 +14,7 @@ const max = Math.max(...SKILLS.map(s => s.items.length));
 const chart = document.getElementById('chart'), det = document.getElementById('skillDetail');
 const showSkill = i => {
   chart.querySelectorAll('.bar').forEach((b, j) => b.classList.toggle('on', i === j));
-  det.innerHTML = `<p class="mono" style="color:var(--a)">${SKILLS[i].items.length} tools</p><h3>${esc(SKILLS[i].k)}</h3><div class="tags">${SKILLS[i].items.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+  det.innerHTML = `<p class="mono accent">${SKILLS[i].items.length} tools</p><h3>${esc(SKILLS[i].k)}</h3><div class="tags">${SKILLS[i].items.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
   if (hasG && !RM) gsap.from(det.querySelectorAll('.tag'), {y: 14, opacity: 0, stagger: .03, duration: .4});
 };
 SKILLS.forEach((s, i) => {
@@ -29,11 +29,11 @@ showSkill(0);
 const cards = document.getElementById('cards'), placeholders = [];
 PROJECTS.forEach((p, i) => {
   const el = document.createElement('article'); el.className = 'card'; el.dataset.tag = p.tag;
-  const link = p.link === null ? '<span class="lnk" style="color:var(--mut)">internal / proprietary</span>' : `<a class="lnk" href="${p.link}">view project ↗</a>`;
+  const link = p.link === null ? '<span class="lnk muted">internal / proprietary</span>' : `<a class="lnk" href="${p.link}">view project ↗</a>`;
   if (p.link === '#') placeholders.push(p.t);
   el.innerHTML = `<div class="glare"></div><span class="kind">${p.tag === 'data' ? 'DATA · ML' : 'FULL STACK'}</span><div class="num">${String(i + 1).padStart(2, '0')}</div><h3>${esc(p.t)}</h3><div class="ctx">${esc(p.ctx)}</div><p>${esc(p.d)}</p><div class="tags">${p.s.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>${link}`;
   cards.appendChild(el);
-  if (!RM && fine) {
+  if (!RM && fine) {  
     el.addEventListener('mousemove', e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.transform = `rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 16}deg) translateZ(10px)`;
